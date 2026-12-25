@@ -67,6 +67,70 @@ export default function About() {
             <div className="space-y-8 sm:space-y-10">
               <div>
                 <h4 className="font-medium text-white mb-3 text-sm sm:text-base">
+                  웹팀이 아닌 동료들도 개발할 수 있는 환경 구축
+                </h4>
+                <div className="space-y-2.5">
+                  <div className="flex gap-2.5">
+                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded px-1.5 py-0.5 h-fit">
+                      문제
+                    </span>
+                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+                      웹팀 리소스는 한정되어 있는데, 프로모션 페이지, A/B 테스트 수정, 어드민 CRUD 페이지처럼 <b>작지만 급한 요청</b>이 계속 쌓였습니다. 요청이 순서를 기다리는 사이 <b>15분이면 끝나는 수정이 배포까지 20일</b>을 기다리기도 했고, <b>비즈니스에 필요한 변경</b>을 빠르게 반영하지 못했습니다.
+                    </p>
+                  </div>
+                  <div className="flex gap-2.5">
+                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded px-1.5 py-0.5 h-fit">
+                      해결
+                    </span>
+                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+                      전사에서 Claude Code를 쓸 수 있다는 점을 활용해, 웹 서비스 레포마다{" "}<Link target="_blank" href="/docs/shared-dev-environment" className="text-zinc-300 underline">CLAUDE.md에 웹팀이 쓰는 커맨드와 스킬을 등록</Link>했습니다. 작업자가 자연어로 요청하면 알맞은 커맨드와 스킬이 자동으로 실행됩니다. 또한 PR을 올리기 전에는 <b>웹팀 컨벤션에 맞춘 AI 코드 리뷰</b>를 반드시 거치고, 올린 뒤에는 리뷰 봇이 다시 검토해 <b>자동 승인</b>까지 이어지도록 워크플로를 구축했습니다.
+                    </p>
+                  </div>
+                  <div className="flex gap-2.5">
+                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded px-1.5 py-0.5 h-fit">
+                      성과
+                    </span>
+                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+                      다른 팀 동료도 <b>웹팀에 요청하지 않고</b> 화면을 만들어 배포할 수 있게 되었습니다. 그 결과 다른 팀이 직접 운영에 반영한 변경은 두 달 사이 <b>27건에서 44건</b>으로 늘었습니다. 덕분에 웹팀은 반복되는 요청 대신 <b>더 집중해야 하는 일</b>에 리소스를 쓸 수 있게 되었습니다.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-medium text-white mb-3 text-sm sm:text-base">
+                  장애 심각도 기준으로 웹 모니터링 알람 재설계
+                </h4>
+                <div className="space-y-2.5">
+                  <div className="flex gap-2.5">
+                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded px-1.5 py-0.5 h-fit">
+                      문제
+                    </span>
+                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+                      알람은 너무 자주 울렸지만, 정작 <b>결제 실패</b>는 놓치고 있었습니다. 외부 SDK 요청 주소 하나 때문에 <b>하루 98번</b>이나 울린 날도 있었습니다. 반면 결제 실패 알람은 실패가 성공보다 3건 이상 많을 때만 울려서, <b>1~2건의 실패</b>는 알 수 없었습니다.
+                    </p>
+                  </div>
+                  <div className="flex gap-2.5">
+                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded px-1.5 py-0.5 h-fit">
+                      해결
+                    </span>
+                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+                      장애를 서비스 중요도와 영향 범위에 따라 다섯 단계로 나눈 <b>사내 장애 심각도 기준</b>에 맞춰 알람을 다시 설계했습니다. <Link target="_blank" href="/docs/web-alert-redesign" className="text-zinc-300 underline">화면에서 관리하던 알람 설정은 코드로 옮겼고</Link>, 단계마다 알림 채널을 나눠 바로 대응할 장애와 지켜볼 경고를 구분했습니다. 또한 로그인·가입·예약 생성 같은 <b>핵심 API</b>는 1건만 실패해도 알리고, 사용자가 직접 취소한 결제처럼 대응할 필요가 없는 실패는 알람에서 뺐습니다.
+                    </p>
+                  </div>
+                  <div className="flex gap-2.5">
+                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded px-1.5 py-0.5 h-fit">
+                      성과
+                    </span>
+                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+                      알람 설정을 옮기기 전후 4주를 비교해 웹 장애·경고 알림을 <b>254건에서 100건으로 61%</b> 줄였습니다. 반대로 놓치던 결제 실패는 실패 화면에 들어온 사용자가 <b>1명</b>만 있어도 알 수 있게 되었습니다.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-medium text-white mb-3 text-sm sm:text-base">
                   CDN 캐시 적용으로 불필요한 서버 증설 제거
                 </h4>
                 <div className="space-y-2.5">
@@ -75,8 +139,7 @@ export default function About() {
                       문제
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      콘텐츠 푸시 알림 한 번에 <b>서버가 15대까지 늘었는데 평균
-                      CPU는 31%</b>였습니다. CPU 부하가 아니라 요청 수 기준의
+                      콘텐츠 푸시 알림 한 번에 서버가 <b>15대까지</b> 늘었는데 평균 CPU는 <b>31%</b>였습니다. CPU 부하가 아니라 요청 수 기준의
                       오토스케일링 정책이 서버를 늘리고 있었습니다.
                     </p>
                   </div>
@@ -85,12 +148,11 @@ export default function About() {
                       해결
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      페이지 한 번을 여는 데 발생하는 <b>요청 36건 중 34건이 정적
-                      파일</b>임을 확인했습니다. 로컬 빌드와 운영 파일의 해시를
+                      페이지 한 번을 여는 데 발생하는 <b>요청 36건 중 34건</b>이 정적 파일임을 확인했습니다. 로컬 빌드와 운영 파일의 해시를
                       대조해 안전성을 검증한 뒤 타 팀과 함께{" "}
                       <Link
                         target="_blank"
-                        href="https://kay-blog-v2.vercel.app/docs/origin-traffic-optimization"
+                        href="/docs/origin-traffic-optimization"
                         className="text-zinc-300 underline"
                       >
                         정적 파일 경로에만 CDN 캐시를 적용
@@ -103,8 +165,8 @@ export default function About() {
                       성과
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      <b>오리진 서버로 들어오는 트래픽을 96% 절감</b>했고, 이후
-                      요청 수 알람으로 발생한 <b>자동 증설(스케일아웃)은 0건</b>입니다.
+                      오리진 서버로 들어오는 트래픽을 <b>96%</b> 절감했고, 이후
+                      요청 수 알람으로 발생한 자동 증설(스케일아웃)은 <b>0건</b>입니다.
                     </p>
                   </div>
                 </div>
@@ -129,11 +191,10 @@ export default function About() {
                       해결
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      빌드 단계별로 시간을 측정해, 실행될 일이 없는 <b>arm64
-                      아키텍처 빌드와 같은 커밋의 중복 빌드를 제거</b>하고{" "}
+                      빌드 단계별로 시간을 측정해, 실행될 일이 없는 <b>arm64 아키텍처 빌드와 같은 커밋의 중복 빌드</b>를 제거하고{" "}
                       <Link
                         target="_blank"
-                        href="https://kay-blog-v2.vercel.app/docs/nextjs-deploy-optimization"
+                        href="/docs/nextjs-deploy-optimization"
                         className="text-zinc-300 underline"
                       >
                         이미지 경량화와 빌드 캐시 최적화
@@ -146,7 +207,7 @@ export default function About() {
                       성과
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      배포 시간을 <b>6~8분에서 3분대로 단축</b>했습니다.
+                      배포 시간을 <b>6~8분에서 3분대로</b> 단축했습니다.
                     </p>
                   </div>
                 </div>
@@ -162,9 +223,7 @@ export default function About() {
                       문제
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      기존 디자인 시스템이 앱 팀에 맞춰져 있어, 웹에서는 <b>서비스
-                      레포마다 파운데이션과 컴포넌트를 매번 직접 만들어야</b>
-                      했습니다.
+                      기존 디자인 시스템이 앱 팀에 맞춰져 있어, 웹에서는 서비스 레포마다 <b>파운데이션과 컴포넌트</b>를 매번 직접 만들어야 했습니다.
                     </p>
                   </div>
                   <div className="flex gap-2.5">
@@ -185,7 +244,7 @@ export default function About() {
                       성과
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      서비스 레포마다 <b>파운데이션을 다시 만드는 작업이 사라졌고</b>,
+                      서비스 레포마다 <b>파운데이션을 다시 만드는 작업</b>이 사라졌고,
                       AI가 생성한 화면도 디자인 시스템에 정의된 컴포넌트로
                       구성되어 <b>일관된 UI</b>를 빠르게 만들 수 있습니다.
                     </p>
@@ -205,8 +264,7 @@ export default function About() {
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       디자이너가 Figma에서 아이콘을 수정할 때마다 Asana
                       태스크로 앱·웹 개발자에게 각각 요청했습니다. 개발자가
-                      수작업으로 옮기고 디자이너가 다시 컨펌하는 과정이 <b>매주
-                      플랫폼 수만큼 반복</b>되었습니다.
+                      수작업으로 옮기고 디자이너가 다시 컨펌하는 과정이 <b>매주 플랫폼 수만큼</b> 반복되었습니다.
                     </p>
                   </div>
                   <div className="flex gap-2.5">
@@ -217,7 +275,7 @@ export default function About() {
                       매주 Figma를 기준으로 변경된 아이콘만 감지해{" "}
                       <Link
                         target="_blank"
-                        href="https://kay-blog-v2.vercel.app/docs/figma-icon-auto-sync"
+                        href="/docs/figma-icon-auto-sync"
                         className="text-zinc-300 underline"
                       >
                         자동으로 PR을 생성하는 파이프라인
@@ -232,10 +290,9 @@ export default function About() {
                       성과
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      매주 반복되던 <b>요청 태스크 등록, 수작업 반영, 컨펌 과정이
-                      사라졌습니다</b>. 개발자는 자동 생성된 PR을 리뷰하고 머지하는
+                      매주 반복되던 <b>요청 태스크 등록, 수작업 반영, 컨펌 과정</b>이 사라졌습니다. 개발자는 자동 생성된 PR을 리뷰하고 머지하는
                       일만 남아{" "}
-                      <b>아이콘 반영에 드는 확인과 소통 비용을 크게 절감</b>했습니다.
+                      아이콘 반영에 드는 <b>확인과 소통 비용</b>을 크게 절감했습니다.
                     </p>
                   </div>
                 </div>
@@ -252,8 +309,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       신규 입사자나 타 팀원이 웹 코드베이스를 파악할 때마다
-                      담당자에게 직접 물어야 해서, <b>질문하는 쪽과 답하는 쪽 모두
-                      작업을 중단</b>해야 했습니다.
+                      담당자에게 직접 물어야 해서, <b>질문하는 쪽과 답하는 쪽 모두</b> 작업을 중단해야 했습니다.
                     </p>
                   </div>
                   <div className="flex gap-2.5">
@@ -261,11 +317,10 @@ export default function About() {
                       해결
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      기존 iOS·Android·Server MCP와 연동해, <b>자연어로 질문하면
-                      웹·앱·서버의 관계를 한 번에 파악</b>할 수 있는{" "}
+                      기존 iOS·Android·Server MCP와 연동해, 자연어로 질문하면 <b>웹·앱·서버의 관계</b>를 한 번에 파악할 수 있는{" "}
                       <Link
                         target="_blank"
-                        href="https://kay-blog-v2.vercel.app/docs/web-butler-mcp"
+                        href="/docs/web-butler-mcp"
                         className="text-zinc-300 underline"
                       >
                         '웹집사 MCP'
@@ -279,84 +334,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       타 팀원이 웹 담당자를 거치지 않고 직접 코드 구조를
-                      확인하게 되어 <b>'이거 어디 있어요?' 같은 질문이 현저히
-                      줄었고</b>, 신규 입사자의 온보딩 시간도 단축되었습니다.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h4 className="font-medium text-white mb-3 text-sm sm:text-base">
-                  팀 코드 컨벤션 표준화 및 AI 기반 자동화
-                </h4>
-                <div className="space-y-2.5">
-                  <div className="flex gap-2.5">
-                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded px-1.5 py-0.5 h-fit">
-                      문제
-                    </span>
-                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      팀원들이 Cursor, Claude Code 등 서로 다른 AI 도구를 쓰면서
-                      <b>생성되는 코드 스타일이 제각각</b>이었습니다.
-                    </p>
-                  </div>
-                  <div className="flex gap-2.5">
-                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded px-1.5 py-0.5 h-fit">
-                      해결
-                    </span>
-                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      모든 AI 도구가 참조하는 <b>통합 컨벤션 문서 Agent.md</b> 작성을
-                      주도하고, 합의된 규칙이 개발 중에 자동으로 검증되도록
-                      구성했습니다. 여기에 누가 실행하든 동일한 품질의 결과물이
-                      나오는 팀 전용 AI 커맨드도 설계했습니다.
-                    </p>
-                  </div>
-                  <div className="flex gap-2.5">
-                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded px-1.5 py-0.5 h-fit">
-                      성과
-                    </span>
-                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      PR 리뷰가 스타일 논의에서 벗어나, 리뷰어가{" "}
-                      <b>비즈니스 로직과 설계에 집중</b>하게 되었습니다.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h4 className="font-medium text-white mb-3 text-sm sm:text-base">
-                  개발 태스크 관리 자동화
-                </h4>
-                <div className="space-y-2.5">
-                  <div className="flex gap-2.5">
-                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded px-1.5 py-0.5 h-fit">
-                      문제
-                    </span>
-                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      태스크 진행 상태를 <b>매번 Slack이나 구두로 공유</b>해야 해서,
-                      협업하는 팀원들과 상황을 맞추는 데 불필요한 시간이
-                      들었습니다.
-                    </p>
-                  </div>
-                  <div className="flex gap-2.5">
-                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded px-1.5 py-0.5 h-fit">
-                      해결
-                    </span>
-                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      팀의 태스크 관리 툴인 Asana와 개발 프로세스를 연동해,
-                      개발자가 PR을 등록하거나 배포하면 해당 태스크의 웹 개발
-                      <b>진행 단계와 배포 완료 상황이 자동으로 기록</b>되도록
-                      만들었습니다.
-                    </p>
-                  </div>
-                  <div className="flex gap-2.5">
-                    <span className="shrink-0 mt-0.5 text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded px-1.5 py-0.5 h-fit">
-                      성과
-                    </span>
-                    <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      팀원들이 별도 공유 없이 태스크만 보고 진행 상황을 파악할
-                      수 있게 되어, 개발자가 상태 공유에 시간을 쓰지 않고{" "}
-                      <b>개발에만 집중</b>할 수 있는 환경을 만들었습니다.
+                      확인하게 되어 <b>'이거 어디 있어요?' 같은 질문</b>이 현저히 줄었고, 신규 입사자의 온보딩 시간도 단축되었습니다.
                     </p>
                   </div>
                 </div>
@@ -373,8 +351,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       프로젝트 초기에 네트워크 끊김, API 지연·실패, 웹뷰
-                      히스토리 처리 등 <b>예외 상황의 UX가 정의되어 있지
-                      않았습니다</b>.
+                      히스토리 처리 등 <b>예외 상황의 UX</b>가 정의되어 있지 않았습니다.
                     </p>
                   </div>
                   <div className="flex gap-2.5">
@@ -383,8 +360,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       예외 상황별 UI를 디자이너와 기획자에게 제안하고, 화면마다
-                      반복되던 토스 웹뷰의 뒤로가기 처리를 <b>하나의 공통 훅으로
-                      묶었습니다</b>. 또한 수동 업로드에 의존하던 배포 과정을
+                      반복되던 토스 웹뷰의 뒤로가기 처리를 <b>하나의 공통 훅</b>으로 묶었습니다. 또한 수동 업로드에 의존하던 배포 과정을
                       개선하도록 앱인토스팀에 CLI 기반 배포 자동화를 제안했습니다.
                     </p>
                   </div>
@@ -393,9 +369,7 @@ export default function About() {
                       성과
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      예외 상황에서도 사용자가 <b>이탈 없이 서비스를 이어갈</b>
-                      수 있게 했고, 신규 화면은 <b>공통 훅을 호출하는 것만으로</b> 예외
-                      처리를 마칠 수 있게 되었습니다.
+                      예외 상황에서도 사용자가 <b>이탈 없이</b> 서비스를 이어갈 수 있게 했고, 신규 화면은 <b>공통 훅 호출만으로</b> 예외 처리를 마칠 수 있게 되었습니다.
                     </p>
                   </div>
                 </div>
@@ -438,13 +412,12 @@ export default function About() {
                       글로벌 유저 대응을 위한{" "}
                       <Link
                         target="_blank"
-                        href="https://kay-blog-v2.vercel.app/docs/global-language"
+                        href="/docs/global-language"
                         className="text-zinc-300 underline"
                       >
                         다국어
                       </Link>{" "}
-                      지원 과정에서, <b>번역 문구가 바뀔 때마다 개발자가 직접
-                      코드에 반영</b>해야 했습니다.
+                      지원 과정에서, 번역 문구가 바뀔 때마다 <b>개발자가 직접 코드에</b> 반영해야 했습니다.
                     </p>
                   </div>
                   <div className="flex gap-2.5">
@@ -452,7 +425,7 @@ export default function About() {
                       해결
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      <b>next-i18next와 Google Sheets를 연동</b>한 자동화 시스템을
+                      <b>next-i18next와 Google Sheets</b>를 연동한 자동화 시스템을
                       제안·구축하고, Google Sheets의 번역 데이터를 JSON으로
                       변환하는 스크립트를 개발해 빌드 프로세스에 통합했습니다.
                     </p>
@@ -481,7 +454,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       결제 수단이 서로 얽혀 있어, 새로운 결제 방식을 추가할
-                      때마다 <b>기존 결제 로직을 함께 수정</b>해야 했습니다.
+                      때마다 <b>기존 결제 로직</b>을 함께 수정해야 했습니다.
                     </p>
                   </div>
                   <div className="flex gap-2.5">
@@ -492,7 +465,7 @@ export default function About() {
                       웹뷰 결제 시스템을 결제 수단별로{" "}
                       <Link
                         target="_blank"
-                        href="https://kay-blog-v2.vercel.app/docs/payment-system-modularization"
+                        href="/docs/payment-system-modularization"
                         className="text-zinc-300 underline"
                       >
                         모듈화
@@ -506,7 +479,7 @@ export default function About() {
                       성과
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      새로운 결제 수단을 추가할 때 <b>기존 코드 수정 없이 확장</b>할 수
+                      새로운 결제 수단을 추가할 때 <b>기존 코드 수정 없이</b> 확장할 수
                       있는 구조를 갖췄습니다.
                     </p>
                   </div>
@@ -543,8 +516,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       기존 프로젝트의 컴포넌트와 유틸을 재사용할 수 있게 되었고,
-                      어떤 팀원이든 <b>별도 학습 없이 바로 어드민 수정 작업에
-                      투입</b>될 수 있는 환경을 만들었습니다.
+                      어떤 팀원이든 <b>별도 학습 없이</b> 바로 어드민 수정 작업에 투입될 수 있는 환경을 만들었습니다.
                     </p>
                   </div>
                 </div>
@@ -560,8 +532,7 @@ export default function About() {
                       문제
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      어드민 시스템의 빌드 시간이 6분에 달해, <b>하루 평균 7~8회
-                      배포 시 45분 이상을 대기</b>해야 했습니다.
+                      어드민 시스템의 빌드 시간이 6분에 달해, 하루 평균 7~8회 배포할 때 <b>45분 이상</b>을 기다려야 했습니다.
                     </p>
                   </div>
                   <div className="flex gap-2.5">
@@ -570,7 +541,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       Docker 멀티 스테이지 빌드를 도입해 불필요한 의존성을
-                      제거하고, 이미지 크기를 <b>1GB에서 60MB로 94% 경량화</b>했습니다.
+                      제거하고, 이미지 크기를 <b>1GB에서 60MB로 94%</b> 경량화했습니다.
                     </p>
                   </div>
                   <div className="flex gap-2.5">
@@ -578,7 +549,7 @@ export default function About() {
                       성과
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      빌드 시간을 <b>6분에서 2분으로 단축</b>해 하루 대기 시간을 30분
+                      빌드 시간을 <b>6분에서 2분으로</b> 단축해 하루 대기 시간을 30분
                       이상 줄였고, 팀원들이 배포를 기다리는 대신 다음 작업을
                       바로 시작할 수 있게 되었습니다.
                     </p>
@@ -608,7 +579,7 @@ export default function About() {
                       WebSocket 기반{" "}
                       <Link
                         target="_blank"
-                        href="https://kay-blog-v2.vercel.app/docs/waiting-room"
+                        href="/docs/waiting-room"
                         className="text-zinc-300 underline"
                       >
                         대기룸
@@ -706,7 +677,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       콘텐츠 플랫폼의 검색 엔진 노출이 부족했고, SNS 공유 기능이
-                      <b>여러 화면에서 반복적으로 구현</b>되고 있었습니다.
+                      <b>여러 화면에서 반복적으로</b> 구현되고 있었습니다.
                     </p>
                   </div>
                   <div className="flex gap-2.5">
@@ -717,7 +688,7 @@ export default function About() {
                       검색 노출을 위해{" "}
                       <Link
                         target="_blank"
-                        href="https://kay-blog-v2.vercel.app/docs/apply-articlejsonId"
+                        href="/docs/apply-articlejsonId"
                         className="text-zinc-300 underline"
                       >
                         구조화된 데이터
@@ -725,7 +696,7 @@ export default function About() {
                       를 적용하고, 반복되던 SNS{" "}
                       <Link
                         target="_blank"
-                        href="https://kay-blog-v2.vercel.app/docs/3rd-party-management"
+                        href="/docs/3rd-party-management"
                         className="text-zinc-300 underline"
                       >
                         공유 기능
@@ -739,7 +710,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       콘텐츠가 검색 결과에 구조화된 형태로 노출되고, 공유 기능은
-                      <b>한 곳만 수정하면 모든 화면에 반영</b>되도록 만들었습니다.
+                      <b>한 곳만 수정하면</b> 모든 화면에 반영되도록 만들었습니다.
                     </p>
                   </div>
                 </div>
@@ -754,8 +725,7 @@ export default function About() {
                       문제
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      서비스에서 사용하던 React-Search-Autocomplete가 <b>한 글자를
-                      입력할 때마다 3~4회 리렌더링</b>되어, 검색 입력이 눈에 띄게
+                      서비스에서 사용하던 React-Search-Autocomplete가 <b>한 글자를 입력할 때마다 3~4회</b> 리렌더링되어, 검색 입력이 눈에 띄게
                       지연되었습니다.
                     </p>
                   </div>
@@ -767,12 +737,12 @@ export default function About() {
                       증상을 우회하지 않고 원인을 제거하기 위해{" "}
                       <Link
                         target="_blank"
-                        href="https://kay-blog-v2.vercel.app/docs/library-customize"
+                        href="/docs/library-customize"
                         className="text-zinc-300 underline"
                       >
                         라이브러리를 분석하고 자체 컴포넌트
                       </Link>
-                      로 재구축해, <b>중복 상태 관리 로직을 제거</b>하고 리렌더링을
+                      로 재구축해, <b>중복 상태 관리 로직</b>을 제거하고 리렌더링을
                       최소화했습니다.
                     </p>
                   </div>
@@ -781,7 +751,7 @@ export default function About() {
                       성과
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      글자당 리렌더링을 <b>3~4회에서 1회로 줄여</b> 입력 지연을
+                      글자당 리렌더링을 <b>3~4회에서 1회로</b> 줄여 입력 지연을
                       해소했고, 단순한 API를 제공해 팀원들이 내부 구현을 몰라도
                       검색 컴포넌트를 쓸 수 있게 했습니다.
                     </p>
@@ -831,7 +801,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       JavaScript로만 작성된 프로젝트에서 런타임 에러가 잦았고,
-                      <b>앱 용량이 91MB</b>에 달해 다운로드 중 설치를 포기하는
+                      앱 용량이 <b>91MB</b>에 달해 다운로드 중 설치를 포기하는
                       사용자가 있었습니다.
                     </p>
                   </div>
@@ -840,7 +810,7 @@ export default function About() {
                       해결
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      <b>TypeScript를 도입</b>해 코드 품질을 높이고, 중복 코드
+                      <b>TypeScript</b>를 도입해 코드 품질을 높이고, 중복 코드
                       제거·이미지 최적화·컴포넌트 리팩토링을 진행했습니다.
                     </p>
                   </div>
@@ -849,7 +819,7 @@ export default function About() {
                       성과
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                      앱 용량을 <b>91MB에서 38MB로 58% 줄여</b> 초기 로딩 속도를
+                      앱 용량을 <b>91MB에서 38MB로 58%</b> 줄여 초기 로딩 속도를
                       개선했고, 타입 검사로 런타임 에러를 줄여 유지보수성을
                       높였습니다.
                     </p>
@@ -892,7 +862,7 @@ export default function About() {
                     </span>
                     <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                       사용자가 자신에게 맞는 지원금을 쉽게 찾을 수 있게 했고,
-                      입력 중 발생하던 <b>불필요한 API 호출을 제거</b>해 서버 부하를
+                      입력 중 발생하던 <b>불필요한 API 호출</b>을 제거해 서버 부하를
                       줄였습니다.
                     </p>
                   </div>
